@@ -1,0 +1,57 @@
+.categories-page {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 32px 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 155px), 1fr));
+  gap: 12px;
+}
+
+.category,
+.recipe-list a {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid #e7e3dc;
+  border-radius: 8px;
+  background: white;
+  color: #1c1c1a;
+  text-align: center;
+  text-decoration: none;
+  font: inherit;
+}
+
+.category {
+  cursor: pointer;
+}
+
+.category[aria-pressed='true'] {
+  border-color: #963018;
+  background: #f8e8e1;
+}
+
+.category img,
+.recipe-list img {
+  display: block;
+  width: 100%;
+}
+
+.recipe-list img {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.recipe-list {
+  padding: 0;
+  list-style: none;
+}
+
+.results {
+  margin-top: 32px;
+}

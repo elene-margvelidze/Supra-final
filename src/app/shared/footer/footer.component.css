@@ -1,0 +1,14 @@
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  background: white;
+  border-top: 1px solid #e7e3dc;
+  color: #635d54;
+}
+
+a {
+  color: #963018;
+}

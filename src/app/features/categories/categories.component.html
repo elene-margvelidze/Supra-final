@@ -1,0 +1,19 @@
+<h1 class="page-heading">კატეგორიები</h1>
+@let state = categories();
+@if (state.status === 'loading') {
+  <app-status kind="loading" message="კატეგორიები იტვირთება…" />
+} @else if (state.status === 'error') {
+  <app-status
+    kind="error"
+    message="კატეგორიები ვერ ჩაიტვირთა."
+    (retry)="refresh.next()"
+  />
+} @else if (state.data.length) {
+  <div class="category-grid">
+    @for (category of state.data; track category.idCategory) {
+      <app-category-card [category]="category" />
+    }
+  </div>
+} @else {
+  <app-status message="კატეგორიები ვერ მოიძებნა." />
+}

@@ -1,0 +1,30 @@
+@let recipe = meal();
+@let area = recipe.strArea || recipe.strCountry;
+<article>
+  <a class="recipe-link" [routerLink]="['/meal', recipe.idMeal]">
+    <app-food-image [src]="recipe.strMealThumb" />
+    <div class="recipe-body">
+      <h3>{{ recipe.strMeal }}</h3>
+      @if (recipe.strCategory || area) {
+        <p class="meal-meta">
+          {{ recipe.strCategory }}
+          @if (recipe.strCategory && area) {
+            ·
+          }
+          {{ area }}
+        </p>
+      }
+    </div>
+  </a>
+  @if (showFavorite()) {
+    <button
+      class="icon-button save"
+      type="button"
+      [attr.aria-label]="'ფავორიტი: ' + recipe.strMeal"
+      [attr.aria-pressed]="favorites.has(recipe.idMeal)"
+      (click)="favorites.toggle(recipe.idMeal)"
+    >
+      <span aria-hidden="true">{{ favorites.has(recipe.idMeal) ? '−' : '+' }}</span>
+    </button>
+  }
+</article>

@@ -1,0 +1,124 @@
+<h1 class="page-heading">რეცეპტების ძიება</h1>
+<app-search-form
+  [query]="query()"
+  [tabs]="true"
+  (edited)="edit($event)"
+  (submitted)="applyQuery($event)"
+/>
+
+<div class="search-layout">
+  <aside aria-labelledby="filters-title">
+    <div class="filter-heading">
+      <h2 id="filters-title">ფილტრები</h2>
+      @if (criteria().category || criteria().area) {
+        <button class="text-button" type="button" (click)="clearFilters()">
+          გასუფთავება
+        </button>
+      }
+    </div>
+    @let categoryState = filters()[0];
+    <fieldset>
+      <legend>კატეგორია</legend>
+      @if (categoryState.status === 'loading') {
+        <p role="status">კატეგორიები იტვირთება…</p>
+      } @else if (categoryState.status === 'error') {
+        <p role="alert">კატეგორიები ვერ ჩაიტვირთა.</p>
+        <button class="button" type="button" (click)="retryFilters.next()">
+          ხელახლა ცდა
+        </button>
+      } @else {
+        <div class="chips">
+          @for (category of categoryState.data; track category.idCategory) {
+            <button
+              class="chip"
+              type="button"
+              (click)="toggleCategory(category.strCategory)"
+              [attr.aria-pressed]="criteria().category === category.strCategory"
+            >
+              {{ category.strCategory }}
+            </button>
+          } @empty {
+            <p role="status">კატეგორიები ვერ მოიძებნა.</p>
+          }
+        </div>
+      }
+    </fieldset>
+
+    @let areaState = filters()[1];
+    @if (areaState.status === 'loading') {
+      <p role="status">სამზარეულოების სია იტვირთება…</p>
+    } @else if (areaState.status === 'error') {
+      <p role="alert">სამზარეულოების სია ვერ ჩაიტვირთა.</p>
+      <button class="button" type="button" (click)="retryFilters.next()">
+        ხელახლა ცდა
+      </button>
+    } @else {
+      <label for="area">სამზარეულო</label>
+      <select class="field" id="area" #area (change)="setArea(area.value)">
+        <option value="" [selected]="!criteria().area">ყველა</option>
+        @for (option of areaState.data; track option.value) {
+          <option
+            [value]="option.value"
+            [selected]="criteria().area === option.value"
+          >
+            {{ option.label }}
+          </option>
+        }
+      </select>
+    }
+  </aside>
+
+  <section aria-labelledby="results-title">
+    <h2 class="sr-only" id="results-title">ძიების შედეგები</h2>
+    @if (invalidLetter()) {
+      <app-status message="შეიყვანეთ ერთი ლათინური ასო." />
+    } @else {
+      @let state = results();
+      @if (state.status === 'loading') {
+        <app-status kind="loading" message="რეცეპტები იტვირთება…" />
+      } @else if (state.status === 'error') {
+        <app-status
+          kind="error"
+          message="რეცეპტები ვერ ჩაიტვირთა."
+          (retry)="retrySearch.next()"
+        />
+      } @else if ((criteria().q || criteria().category || criteria().area) && !sorted().length) {
+        <app-status message="რეცეპტები ვერ მოიძებნა." />
+      } @else if (sorted().length) {
+        <div class="result-toolbar">
+          <p role="status">
+            <strong>{{ sorted().length }} რეცეპტი</strong>
+            @if (criteria().q) {
+              · „<bdi>{{ criteria().q }}</bdi
+              >“
+            }
+            @if (criteria().category) {
+              · {{ criteria().category }}
+            }
+            @if (criteria().area) {
+              · {{ criteria().area }}
+            }
+          </p>
+          <label for="sort"
+            >დალაგება
+            <select
+              class="field"
+              id="sort"
+              [value]="sort()"
+              (change)="sort.set(order.value)"
+              #order
+            >
+              <option value="asc">სახელით A–Z</option>
+              <option value="desc">სახელით Z–A</option>
+            </select>
+          </label>
+        </div>
+        <div class="recipe-grid">
+          @for (meal of sorted(); track meal.idMeal) {
+            <app-recipe-card [meal]="meal" />
+          }
+        </div>
+      }
+    }
+  </section>
+</div>

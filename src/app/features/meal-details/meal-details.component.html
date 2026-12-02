@@ -1,0 +1,148 @@
+@if (meal(); as recipe) {
+  @let area = recipe.strArea || recipe.strCountry;
+  <nav class="breadcrumbs" aria-label="გვერდის მდებარეობა">
+    <a routerLink="/">მთავარი</a>
+    @if (recipe.strCategory) {
+      <span aria-hidden="true">/</span>
+      <a routerLink="/search" [queryParams]="{ c: recipe.strCategory }">{{
+        recipe.strCategory
+      }}</a>
+    }
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ recipe.strMeal }}</span>
+  </nav>
+
+  <div class="meal-layout">
+    <app-food-image
+      class="meal-photo"
+      [src]="recipe.strMealThumb"
+      [alt]="recipe.strMeal"
+      [priority]="true"
+    />
+    <div class="meal-content">
+      <div class="meal-labels">
+        @if (recipe.strCategory) {
+          <a
+            class="category-label"
+            routerLink="/search"
+            [queryParams]="{ c: recipe.strCategory }"
+            >{{ recipe.strCategory }}</a
+          >
+        }
+        @if (area) {
+          <span>{{ area }}</span>
+        }
+        @for (tag of tags(); track tag) {
+          <span class="tag">{{ tag }}</span>
+        }
+      </div>
+
+      <h1>{{ recipe.strMeal }}</h1>
+      <div class="meal-actions">
+        <button
+          class="button button-primary"
+          type="button"
+          [attr.aria-pressed]="favorites.has(recipe.idMeal)"
+          (click)="favorites.toggle(recipe.idMeal)"
+        >
+          <span aria-hidden="true">{{ favorites.has(recipe.idMeal) ? '−' : '+' }}</span>
+          {{
+            favorites.has(recipe.idMeal)
+              ? 'ფავორიტებიდან ამოღება'
+              : 'ფავორიტებში დამატება'
+          }}
+        </button>
+
+        @if (source(); as url) {
+          <a
+            class="source-link"
+            [href]="url"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            წყარო
+          </a>
+        }
+      </div>
+
+      <section class="panel ingredients" aria-labelledby="ingredients-title">
+        <h2 id="ingredients-title">
+          ინგრედიენტები ({{ ingredients().length }})
+        </h2>
+        @if (ingredients().length) {
+          <ul>
+            @for (ingredient of ingredients(); track $index) {
+              <li>
+                <app-food-image [src]="ingredientImage(ingredient.name)" />
+                <span>{{ ingredient.name }}</span>
+                @if (ingredient.measure) {
+                  <span class="measure">{{ ingredient.measure }}</span>
+                }
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="muted">ინგრედიენტები მითითებული არ არის.</p>
+        }
+      </section>
+    </div>
+  </div>
+
+  <section class="panel instructions" aria-labelledby="instructions-title">
+    <h2 id="instructions-title">მომზადების წესი</h2>
+    @if (steps().length > 1) {
+      <ol>
+        @for (step of steps(); track $index) {
+          <li>{{ step }}</li>
+        }
+      </ol>
+    } @else if (steps()[0]; as instructions) {
+      <p>{{ instructions }}</p>
+    } @else {
+      <p class="muted">მომზადების წესი მითითებული არ არის.</p>
+    }
+  </section>
+
+  @if (recipe.strCategory) {
+    <section class="related" aria-labelledby="related-title">
+      <div class="related-heading">
+        <h2 id="related-title">მსგავსი რეცეპტები</h2>
+        <a routerLink="/search" [queryParams]="{ c: recipe.strCategory }"
+          >ყველა რეცეპტი
+        </a>
+      </div>
+      @let relatedState = related();
+      @if (relatedState.status === 'loading') {
+        <app-status kind="loading" message="მსგავსი რეცეპტები იტვირთება…" />
+      } @else if (relatedState.status === 'error') {
+        <app-status
+          kind="error"
+          message="მსგავსი რეცეპტები ვერ ჩაიტვირთა."
+          (retry)="retryRelated.next()"
+        />
+      } @else if (relatedState.data.length) {
+        <div class="related-grid">
+          @for (item of relatedState.data; track item.idMeal) {
+            <app-recipe-card [meal]="item" [showFavorite]="false" />
+          }
+        </div>
+      } @else {
+        <p class="muted" role="status">მსგავსი რეცეპტები ვერ მოიძებნა.</p>
+      }
+    </section>
+  }
+} @else {
+  <h1 class="page-heading">რეცეპტი</h1>
+  @if (state().status === 'loading') {
+    <app-status kind="loading" message="რეცეპტი იტვირთება…" />
+  } @else if (state().status === 'error') {
+    <app-status
+      kind="error"
+      message="რეცეპტი ვერ ჩაიტვირთა."
+      (retry)="retryMeal.next()"
+    />
+  } @else {
+    <app-status message="რეცეპტი ვერ მოიძებნა." />
+    <a class="button back" routerLink="/search">რეცეპტების ძიება</a>
+  }
+}

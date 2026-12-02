@@ -1,0 +1,9 @@
+<a class="skip-link" href="#main-content">ძირითად შინაარსზე გადასვლა</a>
+<app-header />
+<main id="main-content" class="container" tabindex="-1">
+  @if (resolving()) {
+    <p class="route-status" role="status">რეცეპტი იტვირთება…</p>
+  }
+  <router-outlet />
+</main>
+<app-footer />

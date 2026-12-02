@@ -1,0 +1,155 @@
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  margin-bottom: var(--space-5);
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.meal-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-6);
+}
+.meal-photo {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+}
+.meal-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+.meal-labels > * {
+  padding: 3px 8px;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+}
+.meal-labels .category-label {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+.tag {
+  color: var(--muted);
+}
+h1 {
+  margin-block: var(--space-3);
+  overflow-wrap: anywhere;
+}
+.meal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+.source-link {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin-inline: 4px;
+  padding-block: 8px;
+  font-size: 0.85rem;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+}
+.ingredients {
+  padding: var(--space-4);
+}
+.ingredients h2 {
+  font-size: 1rem;
+}
+.ingredients ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ingredients li {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding-block: 5px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.ingredients app-food-image {
+  width: 34px;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  --image-fit: contain;
+}
+.measure {
+  color: var(--muted);
+  text-align: end;
+  font-size: 0.83rem;
+}
+.instructions,
+.related {
+  margin-top: var(--space-6);
+}
+.instructions p,
+.ingredients p {
+  margin: 0;
+}
+.instructions p,
+.instructions li {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.instructions ol {
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+.instructions li {
+  padding-inline-start: 5px;
+}
+.instructions li + li {
+  margin-top: var(--space-3);
+}
+.instructions li::marker {
+  font-weight: 700;
+}
+.related-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.related-heading h2 {
+  margin: 0;
+}
+.related-heading a {
+  font-size: 0.84rem;
+}
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.back {
+  margin-top: var(--space-3);
+}
+@media (max-width: 700px) {
+  .meal-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  .panel {
+    padding: var(--space-4);
+  }
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

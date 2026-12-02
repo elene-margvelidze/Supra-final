@@ -1,0 +1,93 @@
+<div class="favorites-heading page-heading">
+  <div>
+    <h1>ჩემი ფავორიტები</h1>
+    <p class="muted">თქვენი სია ამ ბრაუზერში ინახება.</p>
+  </div>
+  @if (favorites.count()) {
+    <button class="button" type="button" (click)="clearAll()">
+      ყველას წაშლა
+    </button>
+  }
+</div>
+
+@if (!favorites.count()) {
+  <app-status message="შენახული რეცეპტები ჯერ არ გაქვთ." />
+  <a class="button browse" routerLink="/search">რეცეპტების ძიება</a>
+} @else if (state().status === 'loading') {
+  <app-status kind="loading" message="შენახული რეცეპტები იტვირთება…" />
+} @else if (state().status === 'error') {
+  <app-status
+    kind="error"
+    message="შენახული რეცეპტები ვერ ჩაიტვირთა."
+    (retry)="refresh.next()"
+  />
+} @else {
+  @if (hasFailed()) {
+    <app-status
+      class="failure"
+      kind="error"
+      message="ზოგი შენახული რეცეპტი ვერ ჩაიტვირთა."
+      (retry)="refresh.next()"
+    />
+  }
+  <ul class="favorites-list">
+    @for (recipe of recipes(); track recipe.id) {
+      <li>
+        @if (recipe.meal; as meal) {
+          <a
+            class="saved-photo"
+            [routerLink]="['/meal', recipe.id]"
+            [attr.aria-label]="meal.strMeal"
+          >
+            <app-food-image [src]="meal.strMealThumb" />
+          </a>
+          <div class="recipe-info">
+            <h2>{{ meal.strMeal }}</h2>
+            @let area = meal.strArea || meal.strCountry;
+            @if (meal.strCategory || area) {
+              <p class="meal-meta">
+                {{ meal.strCategory }}
+                @if (meal.strCategory && area) {
+                  ·
+                }
+                {{ area }}
+              </p>
+            }
+          </div>
+        } @else {
+          <app-food-image class="saved-photo" />
+          <div class="recipe-info">
+            <p class="muted">
+              {{
+                recipe.failed
+                  ? 'რეცეპტი ვერ ჩაიტვირთა.'
+                  : 'რეცეპტი აღარ არის ხელმისაწვდომი.'
+              }}
+            </p>
+          </div>
+        }
+
+        <div class="saved-actions">
+          @if (recipe.meal) {
+            <a
+              class="button button-dark"
+              [routerLink]="['/meal', recipe.id]"
+              [attr.aria-label]="'გახსნა: ' + recipe.meal.strMeal"
+              >გახსნა</a
+            >
+          }
+          <button
+            class="button delete-button"
+            type="button"
+            (click)="favorites.remove(recipe.id)"
+            [attr.aria-label]="
+              recipe.meal ? 'წაშლა: ' + recipe.meal.strMeal : 'რეცეპტის წაშლა'
+            "
+          >
+            წაშლა
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+}

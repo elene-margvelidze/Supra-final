@@ -1,0 +1,62 @@
+<form role="search" (submit)="submit($event)">
+  <label class="sr-only" for="recipe-query">რეცეპტის ძიება</label>
+  <div class="search-input">
+    <input
+      class="field"
+      id="recipe-query"
+      type="search"
+      name="q"
+      autocomplete="off"
+      [value]="text()"
+      (input)="editText(searchInput.value)"
+      #searchInput
+      [attr.aria-invalid]="showError() && invalid() ? 'true' : null"
+      [attr.aria-describedby]="showError() && invalid() ? 'letter-error' : null"
+      [placeholder]="
+        mode() === 'letter'
+          ? 'მაგ. A'
+          : mode() === 'ingredient'
+            ? 'მაგ. chicken breast'
+            : 'მაგ. Arrabiata, chicken'
+      "
+    />
+  </div>
+  @if (tabs()) {
+    <fieldset class="modes">
+      <legend class="sr-only">ძებნის მეთოდი</legend>
+      @for (option of modes; track option.value) {
+        <label>
+          <input
+            class="sr-only"
+            type="radio"
+            name="mode"
+            [value]="option.value"
+            [checked]="mode() === option.value"
+            (change)="editMode(option.value)"
+          />
+          <span>{{ option.label }}</span>
+        </label>
+      }
+    </fieldset>
+  } @else {
+    <label class="sr-only" for="home-mode">ძებნის მეთოდი</label>
+    <select
+      class="field mode-select"
+      name="mode"
+      id="home-mode"
+      [value]="mode()"
+      (change)="editMode(modeSelect.value)"
+      #modeSelect
+    >
+      @for (option of modes; track option.value) {
+        <option [value]="option.value">{{ option.label }}</option>
+      }
+    </select>
+  }
+  <button class="button button-primary" type="submit">ძებნა</button>
+  @if (showError() && invalid()) {
+    <p class="validation" id="letter-error" role="alert">
+      შეიყვანეთ ერთი ლათინური ასო.
+    </p>
+  }
+</form>

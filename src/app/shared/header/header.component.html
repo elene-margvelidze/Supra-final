@@ -1,0 +1,42 @@
+<header>
+  <div class="container header-inner">
+    <a class="brand" routerLink="/">
+      Supra
+    </a>
+    <nav aria-label="მთავარი მენიუ">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        >მთავარი</a
+      >
+      <a
+        routerLink="/search"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        >ძიება</a
+      >
+      <a
+        routerLink="/categories"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        >კატეგორიები</a
+      >
+      <a
+        routerLink="/favorites"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+        >ფავორიტები</a
+      >
+    </nav>
+    <a
+      class="favorite-count"
+      routerLink="/favorites"
+      [attr.aria-label]="'ფავორიტები: ' + favorites.count()"
+    >
+      <span class="favorite-plus" aria-hidden="true">+</span>
+      <span aria-live="polite">{{ favorites.count() }}</span>
+    </a>
+  </div>
+</header>

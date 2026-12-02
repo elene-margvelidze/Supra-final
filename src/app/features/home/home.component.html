@@ -1,0 +1,117 @@
+<section class="hero" aria-labelledby="home-title">
+  <div class="intro">
+    <p class="eyebrow">რეცეპტები მსოფლიოს სამზარეულოებიდან</p>
+    <h1 id="home-title">რა მოვამზადოთ დღეს?</h1>
+    <p class="muted description">
+      მოძებნეთ კერძი სახელით, ინგრედიენტით ან პირველი ასოთი და შეინახეთ
+      საყვარელი რეცეპტები.
+    </p>
+    <app-search-form (submitted)="search($event)" />
+  </div>
+
+  @let randomState = random();
+  <article class="featured">
+    @if (randomState.status === 'loading') {
+      <app-status kind="loading" message="რეცეპტი იტვირთება…" />
+    } @else if (randomState.status === 'error') {
+      <app-status
+        kind="error"
+        message="რეცეპტი ვერ ჩაიტვირთა."
+        (retry)="randomRefresh.next()"
+      />
+    } @else if (randomState.status === 'ready' && randomState.data) {
+      @let meal = randomState.data;
+      <a
+        class="featured-photo"
+        [routerLink]="['/meal', meal.idMeal]"
+        [attr.aria-label]="meal.strMeal"
+      >
+        <app-food-image [src]="meal.strMealThumb" [priority]="true" />
+      </a>
+      <div class="featured-body">
+        <p class="featured-label">შემთხვევითი რეცეპტი</p>
+        <h2>{{ meal.strMeal }}</h2>
+        @let area = meal.strArea || meal.strCountry;
+        @if (meal.strCategory || area) {
+          <p class="meal-meta">
+            {{ meal.strCategory }}
+            @if (meal.strCategory && area) {
+              ·
+            }
+            {{ area }}
+          </p>
+        }
+        <div class="featured-actions">
+          <a class="button button-dark" [routerLink]="['/meal', meal.idMeal]"
+            >რეცეპტის ნახვა</a
+          >
+          <button class="button" type="button" (click)="randomRefresh.next()">
+            სხვა რეცეპტი
+          </button>
+        </div>
+      </div>
+    } @else {
+      <div class="featured-body">
+        <p role="status">რეცეპტი ვერ მოიძებნა.</p>
+        <button class="button" type="button" (click)="randomRefresh.next()">
+          სხვა რეცეპტი
+        </button>
+      </div>
+    }
+  </article>
+</section>
+
+<section class="home-section" aria-labelledby="categories-title">
+  <div class="section-heading">
+    <h2 id="categories-title">კატეგორიები</h2>
+    <a routerLink="/categories">ყველა კატეგორია</a>
+  </div>
+  @switch (categories().status) {
+    @case ('loading') {
+      <app-status kind="loading" message="კატეგორიები იტვირთება…" />
+    }
+    @case ('error') {
+      <app-status
+        kind="error"
+        message="კატეგორიები ვერ ჩაიტვირთა."
+        (retry)="categoryRefresh.next()"
+      />
+    }
+    @default {
+      <div class="category-grid home-categories">
+        @for (category of featuredCategories(); track category.idCategory) {
+          <app-category-card [category]="category" />
+        } @empty {
+          <p class="muted" role="status">კატეგორიები ვერ მოიძებნა.</p>
+        }
+      </div>
+    }
+  }
+</section>
+
+<section class="home-section" aria-labelledby="areas-title">
+  <h2 id="areas-title">სამზარეულოები</h2>
+  @switch (areas().status) {
+    @case ('loading') {
+      <app-status kind="loading" message="სამზარეულოების სია იტვირთება…" />
+    }
+    @case ('error') {
+      <app-status
+        kind="error"
+        message="სამზარეულოების სია ვერ ჩაიტვირთა."
+        (retry)="areaRefresh.next()"
+      />
+    }
+    @default {
+      <div class="area-links">
+        @for (area of featuredAreas(); track area) {
+          <a class="chip" routerLink="/search" [queryParams]="{ a: area }">{{
+            area
+          }}</a>
+        } @empty {
+          <p class="muted" role="status">სამზარეულოები ვერ მოიძებნა.</p>
+        }
+      </div>
+    }
+  }
+</section>

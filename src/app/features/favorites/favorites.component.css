@@ -1,0 +1,70 @@
+.favorites-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.favorites-heading p {
+  margin: 0;
+}
+.favorites-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.favorites-list li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.saved-photo,
+.saved-photo app-food-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  border-radius: var(--radius-small);
+}
+app-food-image.saved-photo {
+  display: grid;
+}
+.recipe-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.recipe-info h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+.recipe-info > p {
+  margin-bottom: 0;
+}
+.saved-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.saved-actions .delete-button {
+  color: var(--accent-dark);
+}
+.failure {
+  display: block;
+  margin-bottom: var(--space-3);
+}
+.browse {
+  margin-top: var(--space-3);
+}
+@media (max-width: 540px) {
+  .favorites-list li {
+    grid-template-columns: 74px minmax(0, 1fr);
+  }
+  .saved-actions {
+    grid-column: 2;
+  }
+}

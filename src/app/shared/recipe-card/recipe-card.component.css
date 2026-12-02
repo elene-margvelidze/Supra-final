@@ -1,0 +1,39 @@
+article {
+  height: 100%;
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+article:hover {
+  border-color: var(--border-strong);
+}
+.recipe-link {
+  display: block;
+  height: 100%;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: inherit;
+}
+app-food-image {
+  aspect-ratio: 1;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.recipe-body {
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+h3 {
+  font-size: 0.94rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.save {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  border-radius: 50%;
+  background: var(--surface);
+  color: #b42318;
+}
+.save[aria-pressed='true'] {
+  background: var(--accent-soft);
+}

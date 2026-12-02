@@ -1,0 +1,97 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.18fr 1fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+.eyebrow {
+  margin-bottom: var(--space-3);
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+h1 {
+  max-width: 11em;
+}
+.description {
+  max-width: 52ch;
+}
+.featured {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.featured-photo {
+  display: block;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.featured app-food-image {
+  aspect-ratio: 4 / 3;
+  border-radius: inherit;
+}
+.featured-body {
+  padding: var(--space-4);
+}
+.featured-label {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.featured h2 {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.featured-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.home-section {
+  margin-top: var(--space-8);
+}
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+.section-heading a {
+  margin-bottom: var(--space-3);
+  font-size: 0.85rem;
+}
+.home-categories {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.area-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+@media (max-width: 850px) {
+  .hero {
+    gap: var(--space-5);
+  }
+  .home-categories {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+  h1 {
+    max-width: none;
+  }
+  .home-section {
+    margin-top: var(--space-6);
+  }
+  .home-categories {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
